@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World War I – Why America Joins the War</title>
+    <style>
+        :root {
+            --navy: #002b5e;
+            --white: #ffffff;
+            --muted-red: #a83232;
+            --light-gray: #f4f6f8;
+            --success-green: #2e7d32;
+            --dark-gray: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+            padding-top: 80px; /* Space for fixed header */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Scoreboard (Fixed Top) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--navy);
+            color: var(--white);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 15px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-size: 1.2rem;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        .score-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .score-item span {
+            font-size: 1.5rem;
+            color: #ffd700; /* Gold for emphasis */
+        }
+
+        /* Main Content Container */
+        main {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: var(--navy);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+
+        /* Game Area */
+        #game-area {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Card Style */
+        .card {
+            background-color: var(--white);
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 20px;
+            border-top: 6px solid var(--navy);
+        }
+
+        .clue-container {
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .clue {
+            font-size: 1.3rem;
+            line-height: 1.5;
+            padding: 15px;
+            background-color: rgba(0, 43, 94, 0.05);
+            border-left: 4px solid var(--navy);
+            border-radius: 4px;
+            display: none; /* Hidden by default */
+        }
+
+        .clue.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .clue-label {
+            font-weight: bold;
+            color: var(--muted-red);
+            font-size: 1rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Inputs & Buttons */
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            gap: 15px;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #add-clue-btn {
+            background-color: var(--white);
+            color: var(--navy);
+            border: 2px solid var(--navy);
+        }
+
+        #add-clue-btn:hover:not(:disabled) {
+            background-color: var(--navy);
+            color: var(--white);
+        }
+
+        #add-clue-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            border-color: #ccc;
+            color: #999;
+        }
+
+        .input-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        label {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--navy);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--navy);
+            box-shadow: 0 0 8px rgba(0, 43, 94, 0.2);
+        }
+
+        #submit-btn {
+            background-color: var(--navy);
+            color: var(--white);
+            width: 100%;
+            max-width: 500px;
+            padding: 15px;
+            font-size: 1.2rem;
+        }
+
+        #submit-btn:hover {
+            background-color: #001a3d;
+        }
+
+        #next-term-btn {
+            background-color: transparent;
+            color: var(--muted-red);
+            border: 2px solid var(--muted-red);
+        }
+
+        #next-term-btn:hover {
+            background-color: var(--muted-red);
+            color: var(--white);
+        }
+
+        .bottom-controls {
+            margin-top: 40px;
+        }
+
+        #reset-btn {
+            background-color: var(--dark-gray);
+            color: var(--white);
+        }
+
+        #reset-btn:hover {
+            background-color: #111;
+        }
+
+        /* Feedback Message */
+        #feedback-msg {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            min-height: 36px;
+            text-align: center;
+        }
+
+        .correct-feedback {
+            color: var(--success-green);
+            animation: popIn 0.5s ease-out;
+        }
+
+        .incorrect-feedback {
+            color: var(--muted-red);
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Mode Toggle & Word Bank */
+        .mode-toggle {
+            margin-bottom: 5px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        #mode-btn {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            border-radius: 20px;
+        }
+
+        #mode-btn.easy {
+            background-color: #0066cc;
+        }
+
+        #word-bank {
+            display: none;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 15px;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        #word-bank.active {
+            display: flex;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .word-pill {
+            background-color: rgba(0, 43, 94, 0.1);
+            color: var(--navy);
+            border: 1px solid var(--navy);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .word-pill:hover {
+            background-color: var(--navy);
+            color: var(--white);
+        }
+
+        /* End Screen */
+        #end-screen {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .final-score-box {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .final-score-box h2 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .final-score-box p {
+            font-size: 1.5rem;
+        }
+
+        .rating {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--muted-red);
+            margin-bottom: 30px;
+        }
+
+        #round-title {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.5em;
+            color: var(--muted-red);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 5px;
+                padding: 10px;
+            }
+            body {
+                padding-top: 110px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .button-row {
+                flex-direction: column;
+                width: 100%;
+            }
+            .button-row button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="scoreboard">
+        <div class="score-item">Round: <span id="round-display">1</span>/5</div>
+        <div class="score-item">Terms: <span id="completed-count">0</span>/30</div>
+        <div class="score-item">Current Value: <span id="current-value">3</span> pts</div>
+        <div class="score-item">Total Points: <span id="total-points">0</span></div>
+    </header>
+
+    <main>
+        <h1>World War I Master Review <br> <span id="round-title">Loading Round...</span></h1>
+        
+        <div id="game-area">
+            <div class="card" id="clue-card">
+                <div class="clue-container">
+                    <div id="clue-1" class="clue">
+                        <div class="clue-label">Clue 1 (Hard)</div>
+                        <div class="clue-text" id="clue-text-1"></div>
+                    </div>
+                    <div id="clue-2" class="clue">
+                        <div class="clue-label">Clue 2 (Medium)</div>
+                        <div class="clue-text" id="clue-text-2"></div>
+                    </div>
+                    <div id="clue-3" class="clue">
+                        <div class="clue-label">Clue 3 (Easy)</div>
+                        <div class="clue-text" id="clue-text-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="button-row">
+                    <button id="add-clue-btn" onclick="addClue()">Add Clue (-1 Point)</button>
+                    <button id="next-term-btn" onclick="skipTerm()">Skip Term (0 pts)</button>
+                </div>
+
+                <div class="mode-toggle">
+                    <button id="mode-btn" onclick="toggleMode()">Mode: Hard (No Word Bank)</button>
+                </div>
+                <div id="word-bank"></div>
+
+                <div class="input-group">
+                    <label for="answer-input">Enter Vocabulary Term</label>
+                    <input type="text" id="answer-input" placeholder="Type your answer here..." autocomplete="off" />
+                    <button id="submit-btn" onclick="submitAnswer()">Submit Answer</button>
+                </div>
+            </div>
+
+            <div id="feedback-msg"></div>
+        </div>
+
+        <div id="end-screen">
+            <div class="final-score-box">
+                <h2><span id="final-score">0</span> / 90</h2>
+                <p>Final Score</p>
+            </div>
+            <div class="rating" id="performance-rating">Historian Mode</div>
+            <button id="submit-btn" onclick="resetGame()" style="max-width: 300px;">Play Again</button>
+        </div>
+
+        <div class="bottom-controls">
+            <button id="reset-btn" onclick="resetGame()">Reset Game</button>
+        </div>
+    </main>
+
+    <script>
+        // Game Data - 6 Rounds, 6 Terms Each
+        const gameRounds = [
+            {
+                roundTitle: "🇪🇺 Station 1: Causes of World War I (M.A.I.N.)",
+                wordBank: ["Militarism", "Alliances", "Imperialism", "Nationalism", "Assassination of Archduke Franz Ferdinand", "Schlieffen Plan", "Pacifism", "Trench Warfare", "Bolsheviks", "Woodrow Wilson"],
+                terms: [
+                    {
+                        answers: ["militarism"],
+                        clues: [
+                            "The belief that a country should maintain strong armed forces and be prepared to use them aggressively.",
+                            "Led to a massive naval and military arms race in Europe, especially between Britain and Germany.",
+                            "The 'M' in the M.A.I.N. acronym for the causes of WWI."
+                        ]
+                    },
+                    {
+                        answers: ["alliances", "triple entente", "triple alliance", "alliance system", "alliance"],
+                        clues: [
+                            "Mutual defense agreements that pulled multiple countries into a regional conflict.",
+                            "Divided Europe into two main armed camps before the war began.",
+                            "The 'A' in the M.A.I.N. acronym for the causes of WWI."
+                        ]
+                    },
+                    {
+                        answers: ["imperialism"],
+                        clues: [
+                            "The policy of extending a country's power and influence through diplomacy or military force.",
+                            "Caused fierce competition between European nations for colonies in Africa and Asia.",
+                            "The 'I' in the M.A.I.N. acronym for the causes of WWI."
+                        ]
+                    },
+                    {
+                        answers: ["nationalism"],
+                        clues: [
+                            "Extreme pride in one's country or a desire for political independence, especially in the Balkans.",
+                            "Fueled the Black Hand's desire to create a 'Greater Serbia'.",
+                            "The 'N' in the M.A.I.N. acronym for the causes of WWI."
+                        ]
+                    },
+                    {
+                        answers: ["assassination of archduke franz ferdinand", "franz ferdinand", "archduke franz ferdinand", "assassination of franz ferdinand", "assassination"],
+                        clues: [
+                            "The immediate catalyst or 'spark' that ignited World War I.",
+                            "Carried out by Gavrilo Princip in Sarajevo in June 1914.",
+                            "The killing of the heir to the Austro-Hungarian throne."
+                        ]
+                    },
+                    {
+                        answers: ["schlieffen plan", "the schlieffen plan"],
+                        clues: [
+                            "A strategic military doctrine designed to avoid a two-front war.",
+                            "Required German troops to quickly defeat France by invading through neutral Belgium.",
+                            "Its failure led to years of trench warfare on the Western Front."
+                        ]
+                    }
+                ]
+            },
+            {
+                roundTitle: "🇺🇸 Station 2: Why America Joins the War",
+                wordBank: ["Lusitania", "Unrestricted Submarine Warfare", "Zimmerman Telegram", "U.S. Loans to Allies", "Russian Revolution", "Make the World Safe for Democracy", "Pearl Harbor", "Fourteen Points", "Spanish-American War", "Isolationism"],
+                terms: [
+                    {
+                        answers: ["lusitania", "the lusitania"],
+                        clues: [
+                            "A 1915 maritime incident that escalated tensions between Germany and the United States.",
+                            "A British passenger ship sunk by a German U-boat, killing American civilians.",
+                            "The sinking of this ship turned U.S. public opinion against Germany."
+                        ]
+                    },
+                    {
+                        answers: ["unrestricted submarine warfare", "unrestricted submarine", "submarine warfare"],
+                        clues: [
+                            "A German naval policy that violated earlier diplomatic agreements.",
+                            "Allowed U-boats to sink ships without warning in the Atlantic.",
+                            "Germany resumed this in 1917, pushing America closer to war."
+                        ]
+                    },
+                    {
+                        answers: ["zimmerman telegram", "zimmermann telegram", "zimmerman note", "the zimmerman telegram"],
+                        clues: [
+                            "A secret diplomatic communication intercepted by British intelligence.",
+                            "Proposed a military alliance between Germany and Mexico.",
+                            "Promised Mexico territory like Texas, Arizona, and New Mexico."
+                        ]
+                    },
+                    {
+                        answers: ["us loans to allies", "u.s. loans to allies", "loans to allies", "us loans", "loans"],
+                        clues: [
+                            "Financial relationships that made neutrality difficult to maintain.",
+                            "American banks and businesses heavily supported Britain and France.",
+                            "The U.S. advanced billions of dollars to the Allied Powers to sustain their war effort."
+                        ]
+                    },
+                    {
+                        answers: ["russian revolution", "the russian revolution", "russian revolution of 1917", "russian revolution 1917"],
+                        clues: [
+                            "A political upheaval that reshaped the Eastern Front.",
+                            "Overthrew the Tsar and led to a new government promising reform.",
+                            "Its shift away from monarchy made the Allies seem more democratic."
+                        ]
+                    },
+                    {
+                        answers: ["make the world safe for democracy", "to make the world safe for democracy"],
+                        clues: [
+                            "A phrase used to frame American intervention as moral rather than economic.",
+                            "Appeared in a 1917 speech asking Congress for war.",
+                            "Woodrow Wilson used this phrase to justify entering WWI."
+                        ]
+                    }
+                ]
+            },
+            {
+                roundTitle: "🪖 Station 3: Trench Warfare & Stalemate",
+                wordBank: ["Trench Warfare", "No Man's Land", "Machine Guns", "Poison Gas", "Tanks", "Stalemate", "Airplanes", "Submarines", "Atomic Bomb", "Radar"],
+                terms: [
+                    {
+                        answers: ["trench warfare", "trenches"],
+                        clues: [
+                            "A form of combat where opposing armies fight from parallel systems of ditches.",
+                            "Characterized by horrific conditions, disease like 'trench foot', and minimal territorial gains.",
+                            "The defining defensive military strategy used on the Western Front."
+                        ]
+                    },
+                    {
+                        answers: ["no mans land", "no man's land"],
+                        clues: [
+                            "The perilous, desolate territory separating opposing armies.",
+                            "Filled with artillery craters, mud, and endless tangles of barbed wire.",
+                            "Soldiers had to cross this deadly area when ordered to go 'over the top'."
+                        ]
+                    },
+                    {
+                        answers: ["machine guns", "machine gun"],
+                        clues: [
+                            "A key defensive weapon that made traditional offensive infantry charges nearly impossible.",
+                            "Could fire hundreds of rounds per minute, mowing down advancing soldiers.",
+                            "Responsible for massive casualties and the resulting multi-year stalemate."
+                        ]
+                    },
+                    {
+                        answers: ["poison gas", "gas", "mustard gas", "chlorine gas", "chemical weapons"],
+                        clues: [
+                            "A controversial chemical weapon first used effectively at the Second Battle of Ypres.",
+                            "Included chlorine and mustard varieties, causing blindness, blistering, or choking.",
+                            "Required soldiers to carry and wear protective masks in the trenches."
+                        ]
+                    },
+                    {
+                        answers: ["tanks", "tank", "armored tanks"],
+                        clues: [
+                            "Heavy armored vehicles introduced by the British to break the deadlock on the Western Front.",
+                            "Initially slow and unreliable, but able to crush barbed wire and cross trenches.",
+                            "Named to disguise them as water carriers during their secret development."
+                        ]
+                    },
+                    {
+                        answers: ["stalemate", "a stalemate"],
+                        clues: [
+                            "A state of deadlocked combat where neither side can make significant progress.",
+                            "Lasted for years on the Western Front despite millions of casualties.",
+                            "A term for a tie or gridlock in the war."
+                        ]
+                    }
+                ]
+            },
+            {
+                roundTitle: "🏠 Station 4: The Home Front",
+                wordBank: ["War Industries Board", "National War Labor Board", "Sedition Act", "Schenck v. U.S.", "Great Migration", "Committee on Public Information", "New Deal", "Rationing", "Red Cross", "Victory Gardens"],
+                terms: [
+                    {
+                        answers: ["war industries board", "wib"],
+                        clues: [
+                            "A federal agency created to coordinate the purchase and production of war supplies.",
+                            "Led by Bernard Baruch, it set production quotas and allocated raw materials.",
+                            "Shifted the US economy from peacetime production to wartime manufacturing."
+                        ]
+                    },
+                    {
+                        answers: ["national war labor board", "nwlb"],
+                        clues: [
+                            "A federal agency created to mediate labor disputes during the war.",
+                            "Co-chaired by William Howard Taft and Frank Walsh to prevent strikes.",
+                            "Supported an eight-hour workday and unions' right to organize in exchange for a 'no-strike' pledge."
+                        ]
+                    },
+                    {
+                        answers: ["sedition act", "sedition act of 1918", "sedition act 1918"],
+                        clues: [
+                            "An extension of earlier laws that criminalized 'disloyal, profane, scurrilous, or abusive language' about the US.",
+                            "Severely restricted First Amendment free speech rights during the war.",
+                            "Made it illegal to publicly criticize the war effort, the draft, or the government."
+                        ]
+                    },
+                    {
+                        answers: ["schenck v us", "schenck v u.s.", "schenck v. united states", "schenck"],
+                        clues: [
+                            "A landmark 1919 Supreme Court case regarding wartime civil liberties.",
+                            "Ruled that free speech could be restricted if it presents a 'clear and present danger'.",
+                            "Involved a socialist who distributed pamphlets urging resistance to the military draft."
+                        ]
+                    },
+                    {
+                        answers: ["great migration", "the great migration"],
+                        clues: [
+                            "A massive demographic shift driven by the promise of wartime factory jobs.",
+                            "Motivated by a desire to escape harsh Jim Crow laws and racial violence.",
+                            "The relocation of hundreds of thousands of African Americans from the rural South to Northern cities."
+                        ]
+                    },
+                    {
+                        answers: ["committee on public information", "cpi", "creel committee"],
+                        clues: [
+                            "An independent government agency created to influence public opinion regarding American participation in WWI.",
+                            "Led by George Creel, it utilized 'Four-Minute Men' to give pro-war speeches.",
+                            "Created massive amounts of propaganda, including the famous 'I Want YOU for U.S. Army' poster."
+                        ]
+                    }
+                ]
+            },
+            {
+                roundTitle: "📜 Station 5: Treaty of Versailles Debate",
+                wordBank: ["Fourteen Points", "League of Nations", "War Guilt Clause", "Reparations", "Article X", "Reservationists", "Treaty of Paris", "United Nations", "Winston Churchill", "Big Stick Diplomacy"],
+                terms: [
+                    {
+                        answers: ["fourteen points", "14 points", "the fourteen points"],
+                        clues: [
+                            "A statement of principles for peace that was to be used for post-war negotiations.",
+                            "Included concepts like freedom of the seas, free trade, and self-determination of nations.",
+                            "Woodrow Wilson's idealistic plan for a post-war world."
+                        ]
+                    },
+                    {
+                        answers: ["league of nations", "the league of nations"],
+                        clues: [
+                            "An intergovernmental organization founded in 1920 as a result of the Paris Peace Conference.",
+                            "Its primary mission was to maintain world peace and prevent future global conflicts.",
+                            "The US never joined this organization, even though President Wilson proposed it."
+                        ]
+                    },
+                    {
+                        answers: ["war guilt clause", "article 231", "the war guilt clause"],
+                        clues: [
+                            "The highly controversial Article 231 of the peace treaty ending WWI.",
+                            "Placed the entire moral and financial blame for the war on Germany and its allies.",
+                            "Created massive resentment and economic hardship in Germany that contributed to WWII."
+                        ]
+                    },
+                    {
+                        answers: ["reparations", "war reparations"],
+                        clues: [
+                            "Financial compensations required of the defeated nations.",
+                            "Germany was ordered to pay 132 billion gold marks to the Allied powers.",
+                            "Crippled the German economy in the 1920s, leading to hyperinflation."
+                        ]
+                    },
+                    {
+                        answers: ["article x", "article 10"],
+                        clues: [
+                            "The most controversial section of the League of Nations covenant for American politicians.",
+                            "Required member nations to protect the territorial integrity of all other members.",
+                            "Opponents argued it would drag the US into future European wars without Congressional approval."
+                        ]
+                    },
+                    {
+                        answers: ["reservationists", "reservationist", "the reservationists"],
+                        clues: [
+                            "A group of US Senators, led by Henry Cabot Lodge, during the Treaty of Versailles debate.",
+                            "They were willing to ratify the treaty but only if significant amendments were added.",
+                            "Their main concern was Article X and protecting Congress's right to declare war."
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // State Variables
+        let currentRoundIndex = 0;
+        let currentTermIndexInRound = 0;
+        let totalTermsCompleted = 0;
+        let currentPoints = 3;
+        let totalPoints = 0;
+        let visibleClues = 1;
+        let isWaitingForNext = false;
+        let isEasyMode = false;
+
+        // DOM Elements
+        const elRoundDisplay = document.getElementById('round-display');
+        const elRoundTitle = document.getElementById('round-title');
+        const elCompletedCount = document.getElementById('completed-count');
+        const elCurrentValue = document.getElementById('current-value');
+        const elTotalPoints = document.getElementById('total-points');
+        const elClue1 = document.getElementById('clue-1');
+        const elClue2 = document.getElementById('clue-2');
+        const elClue3 = document.getElementById('clue-3');
+        const elClueText1 = document.getElementById('clue-text-1');
+        const elClueText2 = document.getElementById('clue-text-2');
+        const elClueText3 = document.getElementById('clue-text-3');
+        const elAddClueBtn = document.getElementById('add-clue-btn');
+        const elAnswerInput = document.getElementById('answer-input');
+        const elFeedbackMsg = document.getElementById('feedback-msg');
+        const elGameArea = document.getElementById('game-area');
+        const elEndScreen = document.getElementById('end-screen');
+        const elFinalScore = document.getElementById('final-score');
+        const elPerformanceRating = document.getElementById('performance-rating');
+        const elSubmitBtn = document.getElementById('submit-btn');
+        const elSkipBtn = document.getElementById('next-term-btn');
+        const elModeBtn = document.getElementById('mode-btn');
+        const elWordBank = document.getElementById('word-bank');
+
+        // Initialize Game
+        function initGame() {
+            currentRoundIndex = 0;
+            currentTermIndexInRound = 0;
+            totalTermsCompleted = 0;
+            totalPoints = 0;
+            elGameArea.style.display = 'flex';
+            elEndScreen.style.display = 'none';
+            loadTerm();
+        }
+
+        // Load Current Term
+        function loadTerm() {
+            if (currentRoundIndex >= gameRounds.length) {
+                endGame();
+                return;
+            }
+
+            const currentRound = gameRounds[currentRoundIndex];
+            
+            // Check if we need to advance to the next round
+            if (currentTermIndexInRound >= currentRound.terms.length) {
+                currentRoundIndex++;
+                currentTermIndexInRound = 0;
+                
+                // Trigger title animation
+                elRoundTitle.style.animation = 'none';
+                void elRoundTitle.offsetWidth; // reflow
+                elRoundTitle.style.animation = 'fadeIn 0.8s ease-in-out';
+                
+                loadTerm();
+                return;
+            }
+
+            isWaitingForNext = false;
+            currentPoints = 3;
+            visibleClues = 1;
+            
+            const currentTerm = currentRound.terms[currentTermIndexInRound];
+            
+            // Set UI headers
+            elRoundTitle.innerText = currentRound.roundTitle;
+            elRoundDisplay.innerText = currentRoundIndex + 1;
+            
+            // Set Clue Texts
+            elClueText1.innerText = currentTerm.clues[0];
+            elClueText2.innerText = currentTerm.clues[1];
+            elClueText3.innerText = currentTerm.clues[2];
+
+            // Reset UI Visibility
+            elClue1.className = 'clue active';
+            elClue2.className = 'clue';
+            elClue3.className = 'clue';
+            
+            elAddClueBtn.disabled = false;
+            elAnswerInput.value = '';
+            elAnswerInput.disabled = false;
+            elSubmitBtn.disabled = false;
+            elSkipBtn.disabled = false;
+            elFeedbackMsg.innerHTML = '';
+            elFeedbackMsg.className = '';
+            
+            // Set Focus
+            elAnswerInput.focus();
+            
+            renderWordBank();
+            updateScoreboard();
+        }
+
+        // Mode Toggle Logic
+        function toggleMode() {
+            isEasyMode = !isEasyMode;
+            if (isEasyMode) {
+                elModeBtn.innerText = "Mode: Easy (Word Bank Active)";
+                elModeBtn.classList.add('easy');
+                elWordBank.classList.add('active');
+            } else {
+                elModeBtn.innerText = "Mode: Hard (No Word Bank)";
+                elModeBtn.classList.remove('easy');
+                elWordBank.classList.remove('active');
+            }
+            elAnswerInput.focus();
+        }
+
+        // Render Word Bank
+        function renderWordBank() {
+            if (currentRoundIndex >= gameRounds.length) return;
+            
+            const currentRound = gameRounds[currentRoundIndex];
+            
+            // Only rebuild if the round has changed
+            if (elWordBank.dataset.roundIndex != currentRoundIndex) {
+                elWordBank.innerHTML = '';
+                elWordBank.dataset.roundIndex = currentRoundIndex;
+                
+                // Randomize word bank order for display
+                const words = [...currentRound.wordBank].sort(() => Math.random() - 0.5);
+                
+                words.forEach(word => {
+                    const pill = document.createElement('div');
+                    pill.className = 'word-pill';
+                    pill.innerText = word;
+                    pill.onclick = () => {
+                        elAnswerInput.value = word;
+                        elAnswerInput.focus();
+                    };
+                    elWordBank.appendChild(pill);
+                });
+            }
+        }
+
+        // Add Clue Button Logic
+        function addClue() {
+            if (visibleClues >= 3 || isWaitingForNext) return;
+
+            visibleClues++;
+            currentPoints--;
+
+            if (visibleClues === 2) {
+                elClue2.className = 'clue active';
+            } else if (visibleClues === 3) {
+                elClue3.className = 'clue active';
+                elAddClueBtn.disabled = true; // Max clues reached
+            }
+
+            updateScoreboard();
+        }
+
+        // Normalize string for fuzzy checking
+        function normalizeString(str) {
+            return str.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
+        }
+
+        // Submit Answer Logic
+        function submitAnswer() {
+            if (isWaitingForNext) return;
+
+            const inputVal = elAnswerInput.value;
+            if (!inputVal.trim()) return;
+
+            const normalizedInput = normalizeString(inputVal);
+            const currentRound = gameRounds[currentRoundIndex];
+            const currentTerm = currentRound.terms[currentTermIndexInRound];
+            
+            const isCorrect = currentTerm.answers.some(ans => normalizeString(ans) === normalizedInput);
+
+            if (isCorrect) {
+                handleCorrectAnswer();
+            } else {
+                handleIncorrectAnswer();
+            }
+        }
+
+        // Handle Correct Answer
+        function handleCorrectAnswer() {
+            isWaitingForNext = true;
+            totalPoints += currentPoints;
+            totalTermsCompleted++;
+            updateScoreboard();
+
+            elAnswerInput.disabled = true;
+            elSubmitBtn.disabled = true;
+            elSkipBtn.disabled = true;
+            elAddClueBtn.disabled = true;
+
+            elFeedbackMsg.innerHTML = `Correct! +${currentPoints} points 🎉`;
+            elFeedbackMsg.className = 'correct-feedback';
+
+            setTimeout(() => {
+                currentTermIndexInRound++;
+                loadTerm();
+            }, 2000);
+        }
+
+        // Handle Incorrect Answer
+        function handleIncorrectAnswer() {
+            elFeedbackMsg.innerHTML = 'Try Again! 🤔';
+            elFeedbackMsg.className = 'incorrect-feedback';
+            
+            addClue();
+            
+            setTimeout(() => {
+                elFeedbackMsg.className = '';
+            }, 400);
+            
+            elAnswerInput.focus();
+        }
+
+        // Skip Term Logic
+        function skipTerm() {
+            if (isWaitingForNext) return;
+            
+            isWaitingForNext = true;
+            elAnswerInput.disabled = true;
+            
+            const currentRound = gameRounds[currentRoundIndex];
+            const correctAnswerDisplay = currentRound.terms[currentTermIndexInRound].answers[0].replace(/\b\w/g, l => l.toUpperCase());
+            
+            elFeedbackMsg.innerHTML = `Skipped. The answer was: <strong>${correctAnswerDisplay}</strong>`;
+            elFeedbackMsg.style.color = 'var(--dark-gray)';
+            
+            totalTermsCompleted++;
+            updateScoreboard();
+            
+            setTimeout(() => {
+                elFeedbackMsg.style.color = '';
+                currentTermIndexInRound++;
+                loadTerm();
+            }, 2500);
+        }
+
+        // Update Scoreboard UI
+        function updateScoreboard() {
+            elCompletedCount.innerText = totalTermsCompleted;
+            elCurrentValue.innerText = currentPoints;
+            
+            if (elTotalPoints.innerText != totalPoints) {
+                elTotalPoints.style.animation = 'none';
+                void elTotalPoints.offsetWidth;
+                elTotalPoints.style.animation = 'popIn 0.5s ease-out';
+            }
+            elTotalPoints.innerText = totalPoints;
+        }
+
+        // End Game Logic
+        function endGame() {
+            elGameArea.style.display = 'none';
+            elEndScreen.style.display = 'block';
+            elFinalScore.innerText = totalPoints;
+
+            // Rating logic based on 90 Max Points (30 terms * 3)
+            let rating = "";
+            if (totalPoints >= 80) {
+                rating = "🏆 Historian Mode 🏆";
+            } else if (totalPoints >= 60) {
+                rating = "🏅 Well Prepared";
+            } else if (totalPoints >= 40) {
+                rating = "📚 Needs Review";
+            } else {
+                rating = "🚨 Reinforcements Needed";
+            }
+            
+            elPerformanceRating.innerText = rating;
+        }
+
+        // Reset Game
+        function resetGame() {
+            initGame();
+        }
+
+        // Event Listeners
+        elAnswerInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                submitAnswer();
+            }
+        });
+
+        // Start game on load
+        window.onload = initGame;
+
+    </script>
+</body>
+</html>
